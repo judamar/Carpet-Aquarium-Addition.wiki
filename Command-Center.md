@@ -70,8 +70,3 @@ Finds the center of a 200x200 area centered at world spawn.
 
 * **CarpetSettings**: `commandCenter` must be set to `true`
 * **Permission Level**: 2 (default for most commands)
-
-## Related Commands
-
-* `/getfullbox` - Get a shulker box filled with items
-* Other perimeter-related commands (if available)
