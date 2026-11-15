@@ -3,7 +3,7 @@
 ## Usage
 
 ```
-/itemrandomizer <create|insert|insert_area|give|list|info|use|delete|help>
+/itemrandomizer <create|insert|insert_area|give|shulkerchest|list|info|use|delete|help>
 ```
 
 ---
@@ -76,8 +76,22 @@ Gives a filled container (like a shulker or chest) containing items from a saved
 /itemrandomizer give <container_item> <mode> <table>
 ```
 
-Valid container items:
-`minecraft:shulker_box`, `chest`, `trapped_chest`, `hopper`, `dropper`, `dispenser`, `furnace`
+`<container_item>` is an item id. Valid items:
+`minecraft:<color>_shulker_box` (for example `minecraft:purple_shulker_box`), `minecraft:chest`, `minecraft:trapped_chest`, `minecraft:hopper`, `minecraft:dropper`, `minecraft:dispenser`, `minecraft:furnace`
+
+---
+
+### `shulkerchest`
+
+Places a double chest in front of the player and fills all its 54 slots with purple shulker boxes. Each shulker box holds up to 27 random items from the table, picked with the `random` mode.
+
+#### Usage
+
+```
+/itemrandomizer shulkerchest <table>
+```
+
+The command fails if the table does not exist or is empty. The chest is placed one block ahead of the player, so keep the area free.
 
 ---
 
@@ -108,6 +122,8 @@ Displays the content of a saved table.
 ### `use`
 
 Shows clickable chat options to auto-insert or give containers using tables.
+
+`[container]` is one of `shulker` (a purple shulker box), `chest`, `trapped_chest`, `hopper`, `dropper`, `dispenser`, `furnace`.
 
 #### Usage
 
@@ -143,7 +159,7 @@ Displays all available usages of the `/itemrandomizer` command.
 
 ## Insertion Modes
 
-Valid in `/insert`, `/insert_area`, and `/give`:
+Valid in `insert`, `insert_area` and `give`:
 
 - `full`: fill every slot with full stacks of random items from the table.
 - `random`: fill every slot with random items and stack sizes.
@@ -151,6 +167,8 @@ Valid in `/insert`, `/insert_area`, and `/give`:
 - `single`: insert a single item stack (slot 0).
 - `single_random`: insert a single stack of a random size.
 - `single_stack`: insert one full stack in slot 0.
+
+`insert_area` does not accept `single` at the moment. Use `single_stack` or `single_random` there.
 
 ---
 

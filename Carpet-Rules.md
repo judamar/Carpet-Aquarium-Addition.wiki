@@ -255,6 +255,13 @@ Command toggles - Rules in this category control respective commands and should 
 - **Allowed options:** `true`, `false`
 - **Categories:** AQUARIUM, STORAGE, CREATIVE, COMMANDS
 
+### commandPeriod
+- **Description:** Enables `/period`, a tool to measure how often a redstone component is activated. See [Command Period](Command-Period).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, CREATIVE, COMMANDS
+
 ## Integers
 
 ### blockEventRange
@@ -348,6 +355,13 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `0`
 - **Suggested options:** `0`, `12`, `16`, `32`, `64`
 - **Categories:** CREATIVE
+
+### shadowItemIdSize
+- **Description:** Length of the ids that identify shadow items. Do not change unless you know what you are doing. See [Shadow Items](Shadow-Items).
+- **Type:** `int`
+- **Default value:** `5`
+- **Suggested options:** `5`
+- **Categories:** SHADOW
 
 ## Decimals
 
@@ -472,6 +486,17 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `unload`
 - **Allowed options:** `unload`, `everywhere_except_players`, `everywhere`
 - **Categories:** CREATIVE
+
+### shadowItemMode
+- **Description:** What happens to shadow items (one item stack shared by several slots) when saved and loaded again. See [Shadow Items](Shadow-Items).
+- **Type:** `ShadowItemMode` enum
+- **Default value:** `UNLINK`
+- **Allowed options:** `UNLINK`, `PERSIST`, `VANISH`
+- **Extra info:**
+  - `UNLINK`: shadow items are saved as independent copies (vanilla)
+  - `PERSIST`: shadow items re-link when loaded again
+  - `VANISH`: shadow items disappear when loaded again
+- **Categories:** SHADOW
 
 ## Boolean Rules
 
@@ -1064,7 +1089,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** FEATURE
 
 #### missingTools
-- **Description:** Pistons, Glass and Sponge can be broken faster with their appropriate tools.
+- **Description:** Pistons, Glass and Sponge can be broken faster with their appropriate tools. Players must also run `/subscribe missingTools` to get the faster mining.
 - **Default:** `false`
 - **Survival default:** `true`
 - **Categories:** SURVIVAL
@@ -1372,7 +1397,12 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** CREATIVE, VASTECH
 
 #### modLitematicaServerPaster
-- **Description:** Enable bundled LMS implementation.
+- **Description:** Enable bundled Litematica Server Paster (LMS) implementation, so Litematica can paste with long commands that keep the block entity NBT (chest contents). The handshake happens when a player joins, so turn it on before connecting. See [Litematica Server Support](Litematica-Server-Support).
+- **Default:** `false`
+- **Categories:** FEATURE, VASTECH
+
+#### modLitematicaServerSave
+- **Description:** Server side of Litematica's "save schematic on server" (`litematica:save`). Sends block entity NBT (chest contents) to clients; any player can request it. See [Litematica Server Support](Litematica-Server-Support).
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
 
@@ -1465,6 +1495,16 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default:** `false`
 - **Categories:** AQUARIUM, FEATURE, EXPERIMENTAL
 
+#### entityBrainMemoryUnfreedFix
+- **Description:** Clears AI task references when an entity is removed, preventing memory leaks.
+- **Default:** `false`
+- **Categories:** FIX, AQUARIUM, OPTIMIZATIONS
+
+#### entityInstantDeathRemoval
+- **Description:** Entities are removed immediately upon death instead of waiting 20 ticks.
+- **Default:** `false`
+- **Categories:** AQUARIUM, OPTIMIZATIONS
+
 #### minecartFullDropBackport
 - **Description:** Backport the feature from Minecraft 1.19+ that minecart entity drops the full cart item on destroy.
 - **Default:** `false`
@@ -1490,10 +1530,39 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default:** `false`
 - **Categories:** AQUARIUM, FEATURE
 
+#### voidDamageIgnorePlayer
+- **Description:** Prevents void damage for players.
+- **Default:** `false`
+- **Categories:** AQUARIUM, EXPERIMENTAL, SURVIVAL
+
 #### wetSpongeAbsorbLava
 - **Description:** Wet sponge absorb lava.
 - **Default:** `false`
 - **Categories:** AQUARIUM, FEATURE, EXPERIMENTAL
+
+### Shadow Items
+
+See the [Shadow Items](Shadow-Items) page for how they work. The other shadow rules are `shadowItemMode` (Strings & Enums) and `shadowItemIdSize` (Integers).
+
+#### shadowItemInventoryFragilityFix
+- **Description:** Fixes shadow items being duplicated or lost when moved through inventories, cursor, shift-click, pickup and drops.
+- **Default:** `false`
+- **Categories:** SHADOW
+
+#### shadowItemPreventCombine
+- **Description:** Shadow items never combine with each other (requires shadowItemInventoryFragilityFix).
+- **Default:** `false`
+- **Categories:** SHADOW
+
+#### shadowItemTransferFragilityFix
+- **Description:** Hoppers and droppers move shadow stacks by instance, keeping them linked and consistent.
+- **Default:** `false`
+- **Categories:** SHADOW
+
+#### shadowItemUpdateFix
+- **Description:** Changing a shadow item updates every inventory that holds it in the same tick.
+- **Default:** `false`
+- **Categories:** SHADOW
 
 ---
 
@@ -1511,6 +1580,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **BULLET**: Bullet mod additions
 - **AQUARIUM**: Aquarium mod additions
 - **STORAGE**: Storage-related features
+- **SHADOW**: Shadow item (one stack shared by several slots) rules
 
 ---
 

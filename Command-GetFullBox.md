@@ -9,6 +9,8 @@
 - `<item>`: the item ID to fill the shulker box with (e.g., `minecraft:diamond`).
 - `[meta]` (optional): metadata (damage value) for the item.
 - `[sb-color]` (optional): color of the shulker box (e.g., `red`, `blue`, `white`). Defaults to `purple` if not specified.
+- The color can also be written instead of `[meta]`, for example `/getfullbox minecraft:stone blue`.
+  Colors: `white`, `orange`, `magenta`, `light_blue`, `yellow`, `lime`, `pink`, `gray`, `silver`, `cyan`, `purple`, `blue`, `brown`, `green`, `red`, `black`.
 
 ---
 

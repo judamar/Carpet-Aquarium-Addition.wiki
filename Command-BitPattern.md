@@ -8,8 +8,7 @@
 
 - `<up|down|undo>`  
   - `up`: generates a pattern using observers facing up.  
-  - `down
-`: generates a pattern using observers facing down .
+  - `down`: generates a pattern using observers facing down.
   - `undo`: removes the last generated pattern for the player.
 
 - `<bits>`: number of bits per row (1 to 20). Each row represents a binary combination.
