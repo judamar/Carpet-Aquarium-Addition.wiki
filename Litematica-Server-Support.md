@@ -22,7 +22,7 @@ Both are in the `FEATURE` and `VASTECH` categories. See [Carpet Rules](Carpet-Ru
 
 The paster handshake happens only once, when a player joins. If you turn the rule on later, players must reconnect.
 
-**Client:** the patched Litematica from [judamar/litematica](https://github.com/judamar/litematica/releases/tag/v0.31.4-server-nbt.3) (release `v0.31.4-server-nbt.3`, or newer), plus the official malilib 0.54.0:
+**Client:** the patched Litematica from [judamar/litematica_1.12](https://github.com/judamar/litematica_1.12/releases/tag/v0.31.4-server-nbt.3) (release `v0.31.4-server-nbt.3`, or newer), plus the official malilib 0.54.0:
 
 - `litematica-liteloader-1.12.2-0.31.4.litemod` from the release above. It replaces the official 0.31.4 jar.
 - [malilib 0.54.0 for LiteLoader 1.12.2](https://masa.dy.fi/maven/fi/dy/masa/malilib/malilib-liteloader-1.12.2/0.54.0/malilib-liteloader-1.12.2-0.54.0.litemod), unmodified.
