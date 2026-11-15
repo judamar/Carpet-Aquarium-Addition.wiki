@@ -22,7 +22,7 @@ Both are in the `FEATURE` and `VASTECH` categories. See [Carpet Rules](Carpet-Ru
 
 The paster handshake happens only once, when a player joins. If you turn the rule on later, players must reconnect.
 
-**Client:** the patched Litematica from [judamar/litematica](https://github.com/judamar/litematica/releases/tag/v0.31.4-server-nbt.2) (release `v0.31.4-server-nbt.2`, or newer), plus the official malilib 0.54.0:
+**Client:** the patched Litematica from [judamar/litematica](https://github.com/judamar/litematica/releases/tag/v0.31.4-server-nbt.3) (release `v0.31.4-server-nbt.3`, or newer), plus the official malilib 0.54.0:
 
 - `litematica-liteloader-1.12.2-0.31.4.litemod` from the release above. It replaces the official 0.31.4 jar.
 - [malilib 0.54.0 for LiteLoader 1.12.2](https://masa.dy.fi/maven/fi/dy/masa/malilib/malilib-liteloader-1.12.2/0.54.0/malilib-liteloader-1.12.2-0.54.0.litemod), unmodified.
@@ -65,12 +65,13 @@ The server side is a port of Litematica Server Paster 1.2.0 by Fallen_Breath, li
 
 ## Container preview
 
-Litematica's container preview and Tweakeroo's inventory preview read the client world, which is empty on a vanilla server. The patched client asks the server for the container you are looking at (a 3x1x3 save request with block entities only) and fills the client block entities, so the previews show the real contents.
+Litematica's container preview and Tweakeroo's inventory preview read the client world, which is empty on a vanilla server. The patched client asks the server for the container you are looking at (a 3x1x3 save request with block entities only) and fills the client block entities, so the previews show the real contents. When you look at a minecart with a chest or a hopper, it does the same with the entities around it (a 3x3x3 request with entities only) and fills the client entity by UUID.
 
 - Config option `serverContainerPreview`, on by default.
 - After 3 requests with no answer it stops asking until you change world, so it does nothing on a server without `modLitematicaServerSave`.
 - MiniHUD only previews the shulker box you hold, not the one you look at.
-- The previews only cover blocks. The contents of a minecart in the world are not shown, because the server does not send them to the client.
+- Minecarts with a chest or a hopper show their contents in Tweakeroo's inventory preview. Litematica's own preview only handles blocks.
+- The first look at a minecart can show it empty for up to 1 second, until the server answers.
 
 ---
 
