@@ -1402,7 +1402,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** FEATURE, VASTECH
 
 #### modLitematicaServerSave
-- **Description:** Server side of Litematica's "save schematic on server" (`litematica:save`). Sends block entity NBT (chest contents) to clients; any player can request it. See [Litematica Server Support](Litematica-Server-Support).
+- **Description:** Server side of Litematica's "save schematic on server" (`litematica:save`). Sends block entity NBT (chest contents) and entities (mobs, minecarts with contents) to clients; any player can request it. See [Litematica Server Support](Litematica-Server-Support).
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
 
