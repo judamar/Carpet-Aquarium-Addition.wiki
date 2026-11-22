@@ -262,6 +262,13 @@ Command toggles - Rules in this category control respective commands and should 
 - **Allowed options:** `true`, `false`
 - **Categories:** AQUARIUM, CREATIVE, COMMANDS
 
+### commandStx
+- **Description:** Enables `/stx`, a port of CommandLeo's StorageTech X: fills containers in storage tech modes (full, prefill, single stack...), builds comparator encoder chests (including binary sorters) and manages item lists. See [Command Stx](Command-Stx).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, STORAGE, CREATIVE, COMMANDS
+
 ## Integers
 
 ### blockEventRange
@@ -1406,6 +1413,11 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
 
+#### modItemTracker
+- **Description:** Server side of the ItemTracker client mod (LiteLoader, plugin channel `itemtracker:main`). Ops using the client mod pick an item and, every tick, the server sends the positions of the loaded matches of that item: dropped items, item frames, entities holding it (mobs, minecarts with chests or hoppers, armor and hands), players and block containers. The client draws a line and boxes to them. Tools and armor match by item type only, other items by item, damage value and NBT. A player's own inventory is not reported, and at most 200 targets are sent per tick. Players that are not ops, or any request while the rule is off, get a refusal packet (count `-1`) and nothing is tracked. Turning the rule off stops all tracking.
+- **Default:** `false`
+- **Categories:** FEATURE, VASTECH
+
 #### mostTickCommandsRequireAdmin
 - **Description:** /tick commands other than /tick health and /tick entities require admin permission to run.
 - **Default:** `true`
@@ -1489,6 +1501,11 @@ Command toggles - Rules in this category control respective commands and should 
 - **Description:** Allow creative players to open a container even if the container is blocked. e.g. for shulker box.
 - **Default:** `false`
 - **Categories:** AQUARIUM, CREATIVE
+
+#### enderPearlChunkLoading
+- **Description:** Horizontally moving ender pearls load the 5x5 chunks around them, so they keep flying outside player range.
+- **Default:** `false`
+- **Categories:** AQUARIUM, EXPERIMENTAL
 
 #### endstoneInstaminable
 - **Description:** Endstone is instaminable with efficiency 5 and haste 2.

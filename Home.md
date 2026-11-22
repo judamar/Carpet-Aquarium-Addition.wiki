@@ -7,3 +7,4 @@ Welcome to the official wiki for **Carpet-Aquarium-Addition**, a custom extensio
 - [Carpet Rules](Carpet-Rules)
 - [Shadow Items](Shadow-Items)
 - [Litematica Server Support](Litematica-Server-Support)
+- [Command Stx](Command-Stx)
