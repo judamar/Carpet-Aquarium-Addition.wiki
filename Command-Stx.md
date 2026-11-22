@@ -37,6 +37,8 @@ The dummies are fixed and are recognised by these exact definitions: other chest
 
 **Encoder tail layout:** the real items sit only in the head slots. The tail is always dummies: a partial stack of the barrier "Blocker" followed by plain wooden axes in the last slots. For example, a double chest at signal 2 holds 50 items and the rest overflows to the next chest.
 
+**Head weight budget:** the chest is encoded at the minimum units of the signal, so removing any single item drops the signal by one. Items of 16-stack weigh 4 units, so with them fewer items fit in the head, some head slots may stay empty, and the rest overflows to the next chest. Lists made only of 64-stack items are unaffected.
+
 ## Container modes
 
 `/stx container <mode> <from> <to> <items...>` rewrites every inventory in the cuboid. With several items, each container gets one item, cycling through the list. With `item_list <name>...` the entries of the lists are used the same way.
@@ -103,7 +105,7 @@ Here the last 3 bits are the suffix: bit 6 (counting from 0) is the side (`1` = 
 
 #### chest
 
-`chest <n>` (1-based, default 1) makes the chain of every bit group that receives items (code groups and suffix groups whose bit is `1`) start at chest `n` of the group instead of the first one. Overflow goes to `n+1`, `n+2`... up to the last chest of the group. Chests before `n` are never read, written or saved for `/stx undo`. `n` must be between 1 and `chests_per_bit`. `chest` and `suffix` can be given in either order. An item already present in any chest of the group (including the skipped ones before `n`) counts as placed, and `auto` ignores the chests before `n`. The summary shows `start chest n` when `n` is above 1. A bare `chest` word without a number is read as the item `minecraft:chest`.
+`chest <n>` (1-based, default 1) makes the chain of every bit group that receives items (code groups and suffix groups whose bit is `1`) start at chest `n` of the group instead of the first one. Overflow goes to `n+1`, `n+2`... up to the last chest of the group. Chests before `n` are never read, written or saved for `/stx undo`. `n` must be between 1 and `chests_per_bit`. `chest` and `suffix` can be given in either order. An item already present in any chest of the group (including the skipped ones before `n`) counts as placed, and `auto` ignores the chests before `n`. The summary shows `start chest n` when `n` is above 1. If chest 1 of a group is completely empty, the chain starts at chest 1 instead; if it has dummies or any items, it starts at `n`. A bare `chest` word without a number is read as the item `minecraft:chest`.
 
 Example, the same 9 bit hall with 6 chests per bit, side right (`0`), water path up-mid (`10`), storing the items in chest 2 of each bit group:
 
