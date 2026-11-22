@@ -35,6 +35,8 @@ Encoder chests and the `prefill` modes need filler items that are not part of th
 
 The dummies are fixed and are recognised by these exact definitions: other chests that happen to hold barriers or axes are not treated as encoder chests. When a slot needs a full 64 units of weight, the wooden axe is used (setting `prefer_unstackables`), so the axes always sit at the end of the chest.
 
+**Encoder tail layout:** the real items sit only in the head slots. The tail is always dummies: a partial stack of the barrier "Blocker" followed by plain wooden axes in the last slots. For example, a double chest at signal 2 holds 50 items and the rest overflows to the next chest.
+
 ## Container modes
 
 `/stx container <mode> <from> <to> <items...>` rewrites every inventory in the cuboid. With several items, each container gets one item, cycling through the list. With `item_list <name>...` the entries of the lists are used the same way.
@@ -148,7 +150,7 @@ Ordering for `item_frames` and `area`: along the longest axis of the cuboid from
 
 | Name | Default | Meaning |
 |---|---|---|
-| `encoder_max_filling` | `true` | Use the real items to fill the tail of the chest, not only dummies |
+| `encoder_max_filling` | `false` | Use the real items to fill the tail of the chest (the tail is always dummies unless this is on) |
 | `encoder_fill_all_slots` | `true` | Fill the unused slots with dummies (otherwise they stay empty) |
 | `encoder_item_amount` | `1` | Count of each item in an encoder chest (1 to 64); items already in a chest keep their count |
 | `prefer_unstackables` | `true` | Use wooden axes for full 64 unit dummy slots |
