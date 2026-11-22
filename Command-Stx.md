@@ -17,7 +17,7 @@ Operator permission level 2 is required.
 ```
 /stx container <mode> <from> <to> <item[:meta]...|item_list <name>...>
 /stx encoder <signal> fill <from> <to> <item[:meta]...|item_list <name>...>
-/stx encoder <signal|auto> binary <chests_per_bit> <from> <to> <item[:meta]...|item_list <name>...> [suffix <bits>]
+/stx encoder <signal|auto> binary <chests_per_bit> <from> <to> <item[:meta]...|item_list <name>...> [suffix <bits>] [chest <n>]
 /stx encoder <signal> fix <from> [to]
 /stx item_list <create|list|info|delete|rename|clone|edit> ...
 /stx settings [name value]
@@ -74,7 +74,7 @@ Rebuilds chests from the real (non-dummy, stackable) items already inside them, 
 ### binary
 
 ```
-/stx encoder <signal|auto> binary <chests_per_bit> <from> <to> <items...|item_list <name>...> [suffix <bits>]
+/stx encoder <signal|auto> binary <chests_per_bit> <from> <to> <items...|item_list <name>...> [suffix <bits>] [chest <n>]
 ```
 
 Builds an item sorter encoder for a row of chests.
@@ -98,6 +98,16 @@ Example, a chest hall with 9 bits: 6 code bits + 1 side bit + 2 water path bits.
 ```
 
 Here the last 3 bits are the suffix: bit 6 (counting from 0) is the side (`1` = left, `0` = right), and the last two bits are the optional water path: `00` up-up, `10` up-mid, `01` down-mid, `11` down-down. The suffix is read in row order, so `100` means side left and water path `00`.
+
+#### chest
+
+`chest <n>` (1-based, default 1) makes the chain of every bit group that receives items (code groups and suffix groups whose bit is `1`) start at chest `n` of the group instead of the first one. Overflow goes to `n+1`, `n+2`... up to the last chest of the group. Chests before `n` are never read, written or saved for `/stx undo`. `n` must be between 1 and `chests_per_bit`. `chest` and `suffix` can be given in either order. An item already present in any chest of the group (including the skipped ones before `n`) counts as placed, and `auto` ignores the chests before `n`. The summary shows `start chest n` when `n` is above 1. A bare `chest` word without a number is read as the item `minecraft:chest`.
+
+Example, the same 9 bit hall with 6 chests per bit, side right (`0`), water path up-mid (`10`), storing the items in chest 2 of each bit group:
+
+```
+/stx encoder auto binary 6 <from> <to> item_list hall suffix 010 chest 2
+```
 
 ## Item lists
 
