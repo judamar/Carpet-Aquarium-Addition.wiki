@@ -88,7 +88,7 @@ Builds an item sorter encoder for a row of chests.
 * **Coding:** the i-th item of the list (counting from 1) is placed in every bit group whose bit is set in its number. So item 1 is `1`, item 2 is `01`, item 3 is `11`, item 4 is `001`, and so on (leftmost digit = bit 0). `n` code bits hold `2^n - 1` items; the command refuses lists that need more bits than available.
 * **Chain:** inside a bit group the chests are filled as a chain: the items of the bit fill the first chest, only the overflow goes to the second chest, and so on. Chests of the group that are not needed are left untouched. A warning is shown for items that do not fit in the whole group.
 * **Signal:** every written chest is encoded to `<signal>`. With `auto`, no signal is given: every chest must already be a pre-encoded chest (contain dummies) and keeps its own signal. Even with a numeric signal, a chest that already contains dummies keeps its current signal and only gets the new items appended after its existing items.
-* **Re-runs are safe:** items already present in any chest of the group are skipped, so running the same command again changes nothing. If the existing items plus the new ones do not fit, the chest is left untouched and a warning is shown.
+* **Re-runs are safe:** items already present in any chest of the group are skipped, so running the same command again changes nothing. If the existing items plus the new ones do not fit, the chest is left untouched and a warning is shown. The same happens with an already configured chest holding 16-stack items when the new items cannot keep it at the minimum units: it is left untouched (empty head slots are not filled) and the overflow goes to the next chest of the group.
 * **Unstackable items** in the list are skipped with a warning.
 
 #### suffix
@@ -144,7 +144,7 @@ Used by `create` and `edit add`:
 
 Ordering for `item_frames` and `area`: along the longest axis of the cuboid from `from` towards `to` (ties: x, y, z), then by the other axes. Item frames ignore rotation and custom names, and empty frames are skipped.
 
-`area` reads each non-air block as its pick-block item and puts blocks and item frames in a single sequence in that order; at the same position the block comes before its frames. Only blocks are deduplicated (by item and damage value, keeping the first); frame items never are. Blocks without an item are reported as ignored. In `edit add`, `containers`, `item_frames` and `area` are appended without deduplication, so the list index stays equal to the item number.
+`area` reads each non-air block as its pick-block item and puts blocks and item frames in a single sequence in that order; at the same position the block comes before its frames. Only blocks are deduplicated (by item and damage value, keeping the first); frame items never are. Blocks without an item and blocks skipped as duplicates are reported after the list is read (`Skipped while reading the area (no item or duplicate)`). Huge mushroom blocks use their own item, not the small mushroom. A flower pot with a plant counts as the plant (an empty pot as `flower_pot`). A block cannot keep an invalid damage value: `wooden_slab:6` placed as a block becomes an oak slab (`wooden_slab:0`); put the item in an item frame or add it with `items`. In `edit add`, `containers`, `item_frames` and `area` are appended without deduplication, so the list index stays equal to the item number.
 
 ## Settings
 
