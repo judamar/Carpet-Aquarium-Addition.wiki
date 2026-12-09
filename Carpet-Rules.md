@@ -37,6 +37,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** COMMANDS, VASTECH
+- **Origin:** Void (VasCM)
 
 ### commandDistance
 - **Description:** Enables `/distance` command to measure in game distance between points, also enables brown carpet placement action if 'carpets' rule is turned on as well.
@@ -58,6 +59,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** COMMANDS, VASTECH
+- **Origin:** Void (VasCM)
 
 ### commandFill13
 - **Description:** Enables `/fill13` command, which is a `/fill` with grammar of 1.13. By Void, see [Fill13 and Setblock13](Command-Fill13-and-Setblock13).
@@ -65,6 +67,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** COMMANDS, VASTECH
+- **Origin:** Void (VasCM)
 
 ### commandFillBiome
 - **Description:** Enables `/fillbiome` command to change the biome of an area.
@@ -170,6 +173,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** COMMANDS, VASTECH
+- **Origin:** Void (VasCM)
 
 ### commandSpawn
 - **Description:** Enables `/spawn` command for spawn tracking.
@@ -272,11 +276,12 @@ Command toggles - Rules in this category control respective commands and should 
 ## Integers
 
 ### blockEventRange
-- **Description:** Changes the range for block events to be sent to clients to this value. May be useful when testing flying machines or tree farms.
+- **Description:** Players within this many blocks of a block event (a piston moving, a note block, a chest opening) receive its packet; vanilla uses 64. Changing it may be useful when testing flying machines or tree farms. It must be positive.
 - **Type:** `int`
 - **Default value:** `64`
 - **Suggested options:** `64`
 - **Categories:** OPTIMIZATIONS
+- **Origin:** Void (VasCM)
 
 ### combinePotionDuration
 - **Description:** Combines the duration of potions when drinking out of a bottle. The combined duration capped by this carpet rule in gameticks.
@@ -408,26 +413,28 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** FEATURE
 
 ### dispenserNoItemCost
-- **Description:** Hoppers does not consume items when transfering based on the mode.
+- **Description:** Dispensers do not consume the items they dispense, depending on the mode. `off`: vanilla behavior. `wool`: only a dispenser with a wool block directly below it. `all`: every dispenser.
 - **Type:** `HopperCounters` enum
 - **Default value:** `off`
 - **Allowed options:** `off`, `wool`, `all`
 - **Extra info:**
   - `off`: vanilla behavior
   - `wool`: dispensers above wool blocks no longer consume items
-  - `all`: all hoppers no longer consume items
+  - `all`: all dispensers no longer consume items
 - **Categories:** CREATIVE
+- **Origin:** Void (VasCM)
 
 ### dropperNoItemCost
-- **Description:** Hoppers does not consume items when transfering based on the mode.
+- **Description:** Droppers do not consume the items they drop, depending on the mode. `off`: vanilla behavior. `wool`: only a dropper with a wool block directly below it. `all`: every dropper.
 - **Type:** `HopperCounters` enum
 - **Default value:** `off`
 - **Allowed options:** `off`, `wool`, `all`
 - **Extra info:**
   - `off`: vanilla behavior
   - `wool`: droppers above wool blocks no longer consume items
-  - `all`: all hoppers no longer consume items
+  - `all`: all droppers no longer consume items
 - **Categories:** CREATIVE
+- **Origin:** Void (VasCM)
 
 ### hopperCounters
 - **Description:** Count items passing through hoppers.
@@ -447,7 +454,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** COMMANDS, CREATIVE, SURVIVAL
 
 ### hopperNoItemCost
-- **Description:** Hoppers does not consume items when transfering based on the mode.
+- **Description:** Hoppers do not consume the items they move, depending on the mode. `off`: vanilla behavior. `wool`: only a hopper with a wool block directly above it. `all`: every hopper.
 - **Type:** `HopperCounters` enum
 - **Default value:** `off`
 - **Allowed options:** `off`, `wool`, `all`
@@ -456,6 +463,7 @@ Command toggles - Rules in this category control respective commands and should 
   - `wool`: hoppers below wool blocks no longer consume items
   - `all`: all hoppers no longer consume items
 - **Categories:** CREATIVE
+- **Origin:** Void (VasCM)
 
 ### leashFix
 - **Description:** Fixes to leashes.
@@ -589,9 +597,10 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** CREATIVE
 
 #### randomTickingChunkUpdates
-- **Description:** Enables randomtick indexing on carpet client.
+- **Description:** Sends the random tick indexing data of each dimension to Carpet Client. It has no effect without the client.
 - **Default:** `false`
 - **Categories:** CREATIVE
+- **Origin:** Void (VasCM)
 
 #### repeaterPoweredTerracotta
 - **Description:** Repeater delays depends on stained hardened clay aka terracotta on which they are placed. 1 to 15 gt per delay added (1-15 block data), 0 (white) adds 100gt per tick.
@@ -1028,9 +1037,10 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** CREATIVE, EXPERIMENTAL
 
 #### disableSpiderSpawning
-- **Description:** Disable spider spawning so that string duplicators are not available early game.
+- **Description:** Spiders and cave spiders no longer spawn naturally, so string duplicators are not available early game. Spawners and spawn eggs are not changed.
 - **Default:** `false`
 - **Categories:** FEATURE
+- **Origin:** Void (VasCM)
 
 #### dispenserMinecartFiller
 - **Description:** Minecarts can be filled with hoppers, chests, tnt and furnace.
@@ -1331,83 +1341,99 @@ Command toggles - Rules in this category control respective commands and should 
 - **Description:** Shamelessly copied from carpet-extra to VasCM by me. Properly notifies the client of some changes like dispensers, droppers and hoppers being powered, which are not notified to client by default, causing redstone display packs to fail at displaying those. Huge thanks to Enxulansis for making a blue redstone display resource pack for 1.12! And for reminding me to add this rule.
 - **Default:** `false`
 - **Categories:** FIX, FEATURE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### bungeeCordForwarding
 - **Description:** BungeeCord IP forwarding protocol as a carpet rule.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### calmITTCrashers
 - **Description:** Let pressure plates, detector rails, frosted ice, string and repeating command blocks scheduled normally timed tile ticks on ITT.
 - **Default:** `false`
 - **Categories:** CREATIVE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### castSuppressorCrashFix
 - **Description:** When a CCE suppression happens for a non-player update, we catch the exception instead of crashing the server.
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### creativeInconsistentCactus
 - **Description:** Allow creative players to use the old behavior for flippinCactus that send no updates.
 - **Default:** `true`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### disableAntiSpam
 - **Description:** Disables serverside antispam.
 - **Default:** `false`
 - **Categories:** FIX, VASTECH
+- **Origin:** Void (VasCM)
 
 #### disableBlockSelfChecks
 - **Description:** When on, disables all onBlockAdded() and breakBlock() calls.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### disableLightUpdates
 - **Description:** Does what its name suggests. May help with lag reduction when testing flying machines.
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### disableSnooper
 - **Description:** Disables snooper that collects data from your server to Mojang.
 - **Default:** `true`
 - **Categories:** FIX, VASTECH
+- **Origin:** Void (VasCM)
 
 #### disableUpdateSuppressionLogging
 - **Description:** Disable the large stacktrace output of update suppression and convert to a single line of output, to lower the pressure of MCDR and lower log file size.
 - **Default:** `false`
 - **Categories:** FIX, VASTECH
+- **Origin:** Void (VasCM)
 
 #### dragonFreezingCrashFix
 - **Description:** Fixes the crash loops related to ArrayIndexOutOfBounds when trying to freezing dragons.
 - **Default:** `false`
 - **Categories:** FIX, VASTECH
+- **Origin:** Void (VasCM)
 
 #### fairFakePlayers
 - **Description:** Make fake players drop their items on leaving, effectively removing the unfair fake player delivery.
 - **Default:** `true`
 - **Survival default:** `true`
 - **Categories:** SURVIVAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### fakePlayerInNUPhase
 - **Description:** Move the action of fake players from EU phase to NU phase.
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### freezeBlockEventsOnTickFreeze
 - **Description:** It is inconsistent that all modern carpet versions freezes block events on /tick freeze but 1.12 carpet doesn't. Here is a fix for that.
 - **Default:** `true`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### goddamnCarpetRule
 - **Description:** DON'T PUT A GOD-DAMN CARPET RULE FOR THIS OR I WILL GET MAD! Mojang even added this in 16. CARPET-XCOM.
 - **Note:** the description is a warning not to add a rule for this behavior. While it is on, the server builds a dummy crash report object once at startup, which has no visible effect. Leave it at the default.
 - **Default:** `true`
 - **Categories:** CREATIVE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### modLitematicaServerPaster
 - **Description:** Enable bundled Litematica Server Paster (LMS) implementation, so Litematica can paste with long commands that keep the block entity NBT (chest contents). The handshake happens when a player joins, so turn it on before connecting. See [Litematica Server Support](Litematica-Server-Support).
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
+- **Origin:** Void (VasCM); extended in Aquarium
 
 #### modLitematicaServerSave
 - **Description:** Server side of Litematica's "save schematic on server" (`litematica:save`). Sends block entity NBT (chest contents) and entities (mobs, minecarts with contents) to clients; any player can request it. See [Litematica Server Support](Litematica-Server-Support).
@@ -1423,61 +1449,73 @@ Command toggles - Rules in this category control respective commands and should 
 - **Description:** /tick commands other than /tick health and /tick entities require admin permission to run.
 - **Default:** `true`
 - **Categories:** FIX, VASTECH
+- **Origin:** Void (VasCM)
 
 #### optimizeLargeAreaEntityFetch
 - **Description:** Optimize calls for getting entities that intersects with a large AABB.
 - **Default:** `false`
 - **Categories:** OPTIMIZATIONS, VASTECH
+- **Origin:** Void (VasCM)
 
 #### semiFlatWorldGeneration
 - **Description:** In a world with superflat generation, normal terrain generates instead in the overworld for x<0.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### semiVoidWorldGeneration
 - **Description:** In a world with superflat generation, all blocks are voided in the overworld after all generation and population completes for z<0.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### setBlockCanPlaceLitObservers
 - **Description:** Allows /setblock and /fill commands to place lit observers.
 - **Default:** `false`
 - **Categories:** FIX, VASTECH
+- **Origin:** Void (VasCM)
 
 #### signComparatorDisplay
 - **Description:** Signs on emerald blocks displays the signal strength received via its text.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### signComparatorOutput
 - **Description:** Signs on diamond blocks have a comparator output equal to the number written on it.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### tickVillages
 - **Description:** Enables/disables village ticking.
 - **Default:** `true`
 - **Categories:** CREATIVE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### TNTdoesNotPrime
 - **Description:** Make redstone signals no longer prime TNTs.
 - **Default:** `false`
 - **Categories:** CREATIVE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### totallyNoBlockUpdates
 - **Description:** When on, disables all block/observer/comparator updates from propagating.
 - **Default:** `false`
 - **Categories:** EXPERIMENTAL, VASTECH
+- **Origin:** Void (VasCM)
 
 #### unluckyExplosions
 - **Description:** Make the penetration of every blast ray as weak as possible to detect problems with blast chambers.
 - **Default:** `false`
 - **Categories:** CREATIVE, VASTECH
+- **Origin:** Void (VasCM)
 
 #### useOfflineUUIDForPlayerData
 - **Description:** Online player use offline UUID for player data.
 - **Default:** `false`
 - **Categories:** FEATURE, VASTECH
+- **Origin:** Void (VasCM)
 
 ### Bullet Additions
 
@@ -1594,7 +1632,7 @@ See the [Shadow Items](Shadow-Items) page for how they work. The other shadow ru
 - **FIX**: Bug fixes
 - **FEATURE**: New features
 - **OPTIMIZATIONS**: Performance optimizations
-- **VASTECH**: VasCM specific additions
+- **VASTECH**: VasCM (Vastech Carpet Mod) additions. Six rules by Void do not have this category and two Aquarium rules (`modItemTracker`, `modLitematicaServerSave`) do; the `Origin` line of a rule says who wrote it. See [Vastech additions](Vastech-Additions)
 - **BULLET**: Bullet mod additions
 - **AQUARIUM**: Aquarium mod additions
 - **STORAGE**: Storage-related features

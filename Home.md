@@ -28,3 +28,4 @@ These come from VasCM (Vastech Carpet Mod), the project this fork is based on.
 - [Command EntityTask](Command-EntityTask)
 - [Fill13 and Setblock13](Command-Fill13-and-Setblock13)
 - [Command WriteBlock](Command-WriteBlock)
+- [Vastech additions: /chunk, /player swapStack and loggers](Vastech-Additions)
