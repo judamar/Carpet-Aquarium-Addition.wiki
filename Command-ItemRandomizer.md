@@ -14,7 +14,7 @@ The `/itemrandomizer` command allows players in **Creative mode** to manage and 
 
 Tables are saved locally and can be used later for bulk filling containers or giving filled storage blocks.
 
-Only works for **players** in **Creative mode** and requires **permission level 2** or higher.
+Only works for **players** in **Creative mode**. It does not need operator permission.
 
 ---
 

@@ -97,13 +97,13 @@ The total perimeter size will be `(radius × 2) × (radius × 2)` blocks.
 * The Y coordinate is not used (calculation is 2D on the X-Z plane)
 * Clicking any corner coordinate executes: `/particle endRod <X> ~ <Z> 0 15 0 0.01 1000 force`
 * This command requires the `commandDelimit` setting to be enabled
-* Permission level 2 or higher may be required
+* Any player can use it
 * The radius represents the distance from center to edge, not the total size
 
 ## Requirements
 
 * **CarpetSettings**: `commandDelimit` must be set to `true`
-* **Permission Level**: 2 (default for most commands)
+* **Permission Level**: none, any player can use it
 
 ## Use Cases
 

@@ -58,7 +58,7 @@ Removes the last pattern placed by the player.
 
 - Only creative players can use this command.
 - Requires ``/carpet commandBitPattern true``.
-- Requires permission level 2.
+- Requires operator permission level 2.
 - Patterns are placed at the block the player is looking at, or at their feet if no block is targeted.
 
 ---

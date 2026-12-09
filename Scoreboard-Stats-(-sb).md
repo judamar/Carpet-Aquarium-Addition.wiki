@@ -1,5 +1,7 @@
 # How to use the new scoreboard system:
 
+Enable it with `/carpet scoreboardStats true`.
+
 ## Usage:
 `/sb <category>.<Item/mob id> <where to display>`
 

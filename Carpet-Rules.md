@@ -32,7 +32,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** COMMANDS
 
 ### commandCluster
-- **Description:** Enables `/cluster` command.
+- **Description:** Enables `/cluster` command. By Void, see [Command Cluster](Command-Cluster).
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
@@ -53,14 +53,14 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** COMMANDS
 
 ### commandEntityTask
-- **Description:** Enables `/entityTask` command.
+- **Description:** Enables `/entityTask` command. By Void, see [Command EntityTask](Command-EntityTask).
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** COMMANDS, VASTECH
 
 ### commandFill13
-- **Description:** Enables `/fill13` command, which is a `/fill` with grammar of 1.13.
+- **Description:** Enables `/fill13` command, which is a `/fill` with grammar of 1.13. By Void, see [Fill13 and Setblock13](Command-Fill13-and-Setblock13).
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
@@ -165,7 +165,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** COMMANDS
 
 ### commandSetblock13
-- **Description:** Enables `/setblock13` command, which is a `/setblock` with grammar of 1.13.
+- **Description:** Enables `/setblock13` command, which is a `/setblock` with grammar of 1.13. By Void, see [Fill13 and Setblock13](Command-Fill13-and-Setblock13).
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
@@ -214,7 +214,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** EXPERIMENTAL, COMMANDS, BULLET, AQUARIUM
 
 ### commandCenter
-- **Description:** Enables `/center` command to calculate the center of a perimeter by taking 2 corners (X1,Z1 X2,Z2).
+- **Description:** Enables `/center` command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client. See [Command Center](Command-Center).
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
@@ -1400,6 +1400,7 @@ Command toggles - Rules in this category control respective commands and should 
 
 #### goddamnCarpetRule
 - **Description:** DON'T PUT A GOD-DAMN CARPET RULE FOR THIS OR I WILL GET MAD! Mojang even added this in 16. CARPET-XCOM.
+- **Note:** the description is a warning not to add a rule for this behavior. While it is on, the server builds a dummy crash report object once at startup, which has no visible effect. Leave it at the default.
 - **Default:** `true`
 - **Categories:** CREATIVE, VASTECH
 
@@ -1500,7 +1501,7 @@ Command toggles - Rules in this category control respective commands and should 
 #### creativeOpenContainerForcibly
 - **Description:** Allow creative players to open a container even if the container is blocked. e.g. for shulker box.
 - **Default:** `false`
-- **Categories:** AQUARIUM, CREATIVE
+- **Categories:** AQUARIUM, CREATIVE, STORAGE
 
 #### enderPearlChunkLoading
 - **Description:** Horizontally moving ender pearls load the 5x5 chunks around them, so they keep flying outside player range.
@@ -1525,7 +1526,7 @@ Command toggles - Rules in this category control respective commands and should 
 #### minecartFullDropBackport
 - **Description:** Backport the feature from Minecraft 1.19+ that minecart entity drops the full cart item on destroy.
 - **Default:** `false`
-- **Categories:** AQUARIUM, FEATURE
+- **Categories:** AQUARIUM, FEATURE, STORAGE
 
 #### mobOnFireConvertsSandToSoulsand
 - **Description:** If a living entity dies on sand with fire on top the sand will convert into soul sand.
@@ -1545,7 +1546,7 @@ Command toggles - Rules in this category control respective commands and should 
 #### shulkerBoxContentDropBackport
 - **Description:** Backport the feature that item entity of skulker box drops all of its contents when the item entity is damaged to die, This feature is introduced to vanilla Minecraft in mc1.17.
 - **Default:** `false`
-- **Categories:** AQUARIUM, FEATURE
+- **Categories:** AQUARIUM, FEATURE, STORAGE
 
 #### voidDamageIgnorePlayer
 - **Description:** Prevents void damage for players.

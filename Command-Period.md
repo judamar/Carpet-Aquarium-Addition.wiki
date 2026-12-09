@@ -145,4 +145,4 @@ The message is only sent when the detected period **changes** — it will not re
  
 ## Requirements
 * CarpetSettings: `commandPeriod` must be set to `true`
-* Permission Level: 2 (default for most commands)
+* Permission Level: none, any player can use it

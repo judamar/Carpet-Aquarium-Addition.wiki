@@ -44,4 +44,4 @@ Gives a blue shulker box full of stone with metadata value `5` (Andesite).
 
 - Only players can run this command.
 - This command works only in Creative mode.
-- The player must have permission level 2 or higher.
+- The player must have operator permission level 2 or higher.

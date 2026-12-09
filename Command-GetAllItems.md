@@ -15,7 +15,7 @@
 
 This command gives the player access to all item variants in the game, grouped into filled shulker boxes and placed in chests near the player. Items are filtered by **obtainability** and **stackability** modes.
 
-Only works in **Creative mode** and must be executed by a **player** with permission level 2 or higher.
+Only works in **Creative mode** and must be executed by a **player** with operator permission level 2 or higher.
 
 ---
 

@@ -8,3 +8,23 @@ Welcome to the official wiki for **Carpet-Aquarium-Addition**, a custom extensio
 - [Shadow Items](Shadow-Items)
 - [Litematica Server Support](Litematica-Server-Support)
 - [Command Stx](Command-Stx)
+
+## Aquarium commands
+
+- [Command Center](Command-Center)
+- [Command Delimit](Command-Delimit)
+- [Command BitPattern](Command-BitPattern)
+- [Command GetAllItems](Command-GetAllItems)
+- [Command GetFullBox](Command-GetFullBox)
+- [Command ItemRandomizer](Command-ItemRandomizer)
+- [Command Period](Command-Period)
+- [Scoreboard Stats (/sb)](Scoreboard-Stats-(-sb))
+
+## Vastech commands (by Void)
+
+These come from VasCM (Vastech Carpet Mod), the project this fork is based on.
+
+- [Command Cluster](Command-Cluster)
+- [Command EntityTask](Command-EntityTask)
+- [Fill13 and Setblock13](Command-Fill13-and-Setblock13)
+- [Command WriteBlock](Command-WriteBlock)
