@@ -562,6 +562,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Description:** Enables chunk debug on carpet client.
 - **Default:** `false`
 - **Categories:** CREATIVE
+- **Note:** The chunk logger behind it is thread safe, so chunks loaded or generated off the main thread are logged correctly. By Glaeos, from Carpet Vastech Addition.
 
 #### creativeNoClip
 - **Description:** Enable creative player no-clip.
@@ -603,6 +604,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Description:** Sets the instant scheduling flag. The boolean used in world population that can be exploited turning true making all tile ticks update instantly.
 - **Default:** `false`
 - **Categories:** CREATIVE
+- **Note:** The value is applied when the worlds load, so setting it permanently in `carpet.conf` works after a restart. Fix by Glaeos, from Carpet Vastech Addition.
 
 #### observersDoNonUpdate
 - **Description:** Observers don't pulse when placed.
@@ -1007,6 +1009,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Description:** Turns crafting tables into automated crafting tables with inventorys. WARNING! If the rule is turned off after use, any inventory content in crafting tables will permanently become lost after chunks are reloaded.
 - **Default:** `false`
 - **Categories:** FEATURE
+- **Note:** With the rule off, crafting tables do not create or save a tile entity, so they cost nothing in the chunk data. Fix by xiej2520, from Carpet Vastech Addition.
 
 #### bedrockDropsAsItem
 - **Description:** Allows bedrock to drop as bedrock item if broken, similar to 1.8 and lower versions.
