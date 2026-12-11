@@ -38,7 +38,22 @@ Void changed it to record the whole trajectory of a primed TNT: its position and
 
 ### `/log liquidPocket`
 
-Shows on the HUD, each time world generation tries to place a liquid pocket (a spring), the line `- Attempt to place a liquid pocket at position <pos>`. It takes no options.
+Shows in chat each spring (liquid pocket) that world generation really places, with the liquid and a clickable position. AQ_CM changed it: before, it showed every attempt on the HUD, even the failed ones.
+
+The option filters by liquid and height:
+
+| Option | Logs |
+|---|---|
+| none or `all` | every spring |
+| `water` or `lava` | only that liquid |
+| `0-40` | only between those heights |
+| `lava:0-40` | both filters |
+
+```
+/log liquidPocket lava:0-40
+```
+
+With the AQ_CM Carpet Client each spring also gets a box drawn on it, red for lava and cyan for water, within 128 blocks and in your dimension. The height filter idea comes from angarn's `springPlacer` logger.
 
 ### `/log entityTask <uuid>`
 

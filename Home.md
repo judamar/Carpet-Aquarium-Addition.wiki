@@ -13,6 +13,10 @@ Welcome to the official wiki for **Carpet-Aquarium-Addition**, a custom extensio
 
 - [Command Center](Command-Center)
 - [Command Delimit](Command-Delimit)
+- [Command Etrack](Command-Etrack)
+- [Command Gateway](Command-Gateway)
+- [Command Location](Command-Location)
+- [Command Spawnlog](Command-Spawnlog)
 - [Command BitPattern](Command-BitPattern)
 - [Command GetAllItems](Command-GetAllItems)
 - [Command GetFullBox](Command-GetFullBox)

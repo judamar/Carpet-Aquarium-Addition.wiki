@@ -204,7 +204,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** COMMANDS
 
 ### commandWaypoint
-- **Description:** Enables `/waypoint` for saving coordinates.
+- **Description:** Enables `/waypoint` for saving coordinates. In AQ_CM a waypoint can also have a zone, used by `/location`: see [Command Location](Command-Location#waypoint-zones).
 - **Type:** `boolean`
 - **Default value:** `true`
 - **Allowed options:** `true`, `false`
@@ -219,6 +219,34 @@ Command toggles - Rules in this category control respective commands and should 
 
 ### commandCenter
 - **Description:** Enables `/center` command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client. See [Command Center](Command-Center).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, COMMANDS
+
+### commandEtrack
+- **Description:** Enables `/etrack` to show live entity values (motion, speed, accel, health, pos) above entities. Needs Carpet Client. Selectors need op, UUIDs do not. See [Command Etrack](Command-Etrack).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, COMMANDS
+
+### commandGateway
+- **Description:** Enables `/gateway <X> <Z>` to calculate where to build so an end gateway generates in that direction (ring 768 to 1280 blocks from the origin) and which chunks it covers. See [Command Gateway](Command-Gateway).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, COMMANDS
+
+### commandLocation
+- **Description:** Enables `/location [player]` to show where a player is and which waypoint zones they are in. The player glows for 5 seconds and is told who located them. See [Command Location](Command-Location).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, COMMANDS
+
+### commandSpawnlog
+- **Description:** Enables `/spawnlog` to record where mobs spawn and why, in a volume or the whole server, to a txt file in the world folder. See [Command Spawnlog](Command-Spawnlog).
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
@@ -445,6 +473,7 @@ Command toggles - Rules in this category control respective commands and should 
 - **Allowed options:** `off`, `wool`, `all`
 - **Extra info:**
   - `wool`: Hoppers pointing to wool will count items passing through them
+  - In AQ_CM `/counter` lists the items sorted by rate, each in its own color, with full numbers (one decimal), potion names and a `[reset]` button
   - `all`: All items in hoppers will be counted
   - Enables /counter command, and actions while placing red and green carpets on wool blocks
   - Use /counter <color?> reset to reset the counter, and /counter <color?> to query
@@ -1535,6 +1564,11 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** EXPERIMENTAL, BULLET, AQUARIUM
 
 ### Aquarium Additions
+
+#### bedSetsRespawn
+- **Description:** Right clicking a bed sets your respawn point right away, even during the day. You get the message "Respawn point set".
+- **Default:** `false`
+- **Categories:** AQUARIUM, SURVIVAL
 
 #### creativeOpenContainerForcibly
 - **Description:** Allow creative players to open a container even if the container is blocked. e.g. for shulker box.
