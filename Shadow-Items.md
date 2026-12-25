@@ -19,6 +19,7 @@ In Minecraft 1.12 they come from inventory glitches. This is a port of [carpet-s
 | `shadowItemPreventCombine` | `boolean` | `false` | Shadow items never combine with other stacks (needs `shadowItemInventoryFragilityFix`) |
 | `shadowItemTransferFragilityFix` | `boolean` | `false` | Hoppers and droppers move shadow stacks as the same stack, not as copies |
 | `shadowItemUpdateFix` | `boolean` | `false` | Changing a shadow item updates every inventory that holds it in the same tick |
+| `commandShadowItem` | `boolean` | `false` | Enables `/shadowitem unlink`, see [Breaking a link](#breaking-a-link) |
 | `shadowItemIdSize` | `int` | `5` | Length of the ids that identify shadow items. Leave it alone unless you know why you change it |
 
 Rule values are not case sensitive. Use `/carpet setDefault <rule> <value>` to keep a value after a restart.
@@ -74,13 +75,29 @@ Hoppers and droppers move a shadow stack as the same stack, so it stays linked. 
 
 The server keeps track of which slots hold each shadow stack. After the world tick it marks all those inventories as changed, so comparators, hoppers and similar update right away. The tracking is also refreshed when a container is loaded from NBT: `/setblock`, `/fill`, `/clone`, `/blockdata`, placing a container item and falling blocks.
 
+Containers in unloaded chunks are not loaded for this. They are updated when their chunk loads, so a comparator beside them changes then.
+
+Do not use this rule in v0.1.3 to v0.1.7: there it deletes unopened loot chests when their chunk loads. It is fixed in v0.2.0, but chests that were already lost do not come back.
+
+---
+
+## Breaking a link
+
+With `PERSIST` and the fragility rules on, normal clicks keep a shadow item linked. To turn one back into a normal item:
+
+1. `/carpet commandShadowItem true`
+2. Hold the shadow item in your main hand.
+3. `/shadowitem unlink` (needs op)
+
+The stack in your hand becomes a separate, normal stack. The other slots keep their full stack and stay linked to each other, so this **duplicates the items**, like reloading a shadow item does in vanilla. If the item in your hand is not a shadow item, the command says so and changes nothing.
+
 ---
 
 ## Limits
 
 - Right click (half stack) and any other split makes an unlinked copy. There is no way around this, the stack really is split.
 - Dragging a stack over several slots, double click to gather items and dropping with `Q` are not covered.
-- Pick up, placing and `PERSIST` after relogging were tested in game. The hopper, dropper and update rules follow the original carpet-shadow behaviour and had less testing.
+- Pick up, placing and `PERSIST` after relogging were tested in game. The update rule and `/shadowitem unlink` were tested with scripted clients on a real server. The hopper and dropper rule follows the original carpet-shadow behaviour and had less testing.
 
 ---
 

@@ -211,11 +211,13 @@ Command toggles - Rules in this category control respective commands and should 
 - **Categories:** COMMANDS
 
 ### commandInventory
-- **Description:** Enables `/view (inv|echest) <playername>` to view objective and manipulate enderchest/inventory.
+- **Description:** Enables `/view (inv|echest) <playername>` to see and change the inventory or ender chest of another player, online or offline. Needs op.
 - **Type:** `boolean`
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** EXPERIMENTAL, COMMANDS, BULLET, AQUARIUM
+- **Slots:** the first row of `inv` is boots, leggings, chestplate, helmet, offhand and four grey "Unused slot" panes that hold nothing. The next three rows are the main inventory and the last one is the hotbar.
+- **Note:** Since v0.2.0 the window shows the real inventory, so both players see changes right away. It closes if the player joins, leaves, dies or respawns. For an offline player every change is saved at once, and only their inventory and ender chest are written. In older versions it worked on a copy, which could delete or duplicate items and roll back offline players.
 
 ### commandCenter
 - **Description:** Enables `/center` command to calculate the center of the smallest circle enclosing 2 to 4 points (X1 Z1 X2 Z2 [X3 Z3] [X4 Z4]), rendered in carpet client. See [Command Center](Command-Center).
@@ -244,6 +246,20 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default value:** `false`
 - **Allowed options:** `true`, `false`
 - **Categories:** AQUARIUM, COMMANDS
+
+### commandSavestate
+- **Description:** Enables `/savestate <b1|b2>` to fill and sign the held book and quill with a savestate book. Works in survival without op. See [Command Savestate](Command-Savestate).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** AQUARIUM, SURVIVAL, COMMANDS
+
+### commandShadowItem
+- **Description:** Enables `/shadowitem unlink` to turn the shadow item in your main hand into a normal, separate stack. Needs op, because it duplicates the items. See [Shadow Items](Shadow-Items#breaking-a-link).
+- **Type:** `boolean`
+- **Default value:** `false`
+- **Allowed options:** `true`, `false`
+- **Categories:** SHADOW, COMMANDS
 
 ### commandSpawnlog
 - **Description:** Enables `/spawnlog` to record where mobs spawn and why, in a volume or the whole server, to a txt file in the world folder. See [Command Spawnlog](Command-Spawnlog).
@@ -1583,6 +1599,11 @@ Command toggles - Rules in this category control respective commands and should 
 - **Default:** `false`
 - **Categories:** AQUARIUM, EXPERIMENTAL
 
+#### elytraInWater
+- **Description:** Elytras can be deployed while in water, like they already can in lava: fall in the water and press jump. You still move at swimming speed until you leave the water, then you glide.
+- **Default:** `false`
+- **Categories:** AQUARIUM, SURVIVAL
+
 #### endstoneInstaminable
 - **Description:** Endstone is instaminable with efficiency 5 and haste 2.
 - **Default:** `false`
@@ -1653,9 +1674,10 @@ See the [Shadow Items](Shadow-Items) page for how they work. The other shadow ru
 - **Categories:** SHADOW
 
 #### shadowItemUpdateFix
-- **Description:** Changing a shadow item updates every inventory that holds it in the same tick.
+- **Description:** Changing a shadow item updates every inventory that holds it in the same tick. Containers in unloaded chunks are updated when their chunk loads.
 - **Default:** `false`
 - **Categories:** SHADOW
+- **Warning:** Do not use it in v0.1.3 to v0.1.7. There it deletes unopened loot chests (dungeons, mineshafts, temples...) when their chunk loads. Fixed in v0.2.0, but chests that were already lost do not come back.
 
 ---
 

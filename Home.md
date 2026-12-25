@@ -16,6 +16,7 @@ Welcome to the official wiki for **Carpet-Aquarium-Addition**, a custom extensio
 - [Command Etrack](Command-Etrack)
 - [Command Gateway](Command-Gateway)
 - [Command Location](Command-Location)
+- [Command Savestate](Command-Savestate)
 - [Command Spawnlog](Command-Spawnlog)
 - [Command BitPattern](Command-BitPattern)
 - [Command GetAllItems](Command-GetAllItems)
